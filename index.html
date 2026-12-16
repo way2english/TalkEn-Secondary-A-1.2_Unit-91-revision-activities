@@ -1,0 +1,2723 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>Unit 91: «On the phone» — Інтерактивний онлайн-урок</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: rich soft lavender-periwinkle (no sterile white/office grey) */
+      --background: #ebe6f7;
+      --surface-container-low: #fcfbff;
+      --surface-container: #e0d9f2;
+      --surface-container-high: #d2c8ec;
+
+      /* Ink */
+      --on-surface: #1b1635;
+      --on-surface-variant: #48406b;
+
+      /* Rules */
+      --outline: #796fa4;
+      --outline-variant: #c8bfe4;
+
+      /* Accents */
+      --primary: #4338ca;
+      --primary-hover: #372db3;
+      --on-primary: #ffffff;
+      --primary-container: #ded8fb;
+      --on-primary-container: #261d75;
+
+      --secondary: #0e7490;
+      --secondary-hover: #0a5b72;
+      --on-secondary: #ffffff;
+      --secondary-container: #d3eff7;
+      --on-secondary-container: #08495c;
+
+      --tertiary: #be185d;
+      --on-tertiary: #ffffff;
+      --tertiary-container: #fce1ee;
+      --on-tertiary-container: #800f3f;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --error: #b91c1c;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+      --on-error: #ffffff;
+
+      /* Focus */
+      --focus: #4338ca;
+
+      /* Data series */
+      --data-1: #4338ca;
+      --data-2: #0e7490;
+      --data-3: #be185d;
+      --data-4: #b45309;
+      --data-context: #b5add4;
+
+      /* Fonts (native Cyrillic + Latin) */
+      --font-headline: 'Rubik', 'Manrope', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+      --font-label: 'JetBrains Mono', 'Manrope', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.25rem;
+
+      /* Shape (Sticker-inspired soft slabs + pills) */
+      --rounded: 0.875rem;
+      --rounded-lg: 1.5rem;
+      --rounded-full: 9999px;
+
+      /* Style effects (tinted colorful shadows + delicate borders) */
+      --border-delicate: 1.5px solid var(--outline-variant);
+      --border-strong: 2px solid var(--outline);
+      --shadow-indigo: 0 6px 20px rgb(67 56 202 / 0.12);
+      --shadow-cyan: 0 6px 20px rgb(14 116 144 / 0.12);
+      --shadow-berry: 0 6px 20px rgb(190 24 93 / 0.12);
+      --shadow-primary-btn: 0 6px 18px rgb(67 56 202 / 0.28);
+      --shadow-hud: 0 8px 24px rgb(27 22 53 / 0.08);
+      --hero-gradient: linear-gradient(135deg, var(--primary-container) 0%, var(--secondary-container) 55%, var(--tertiary-container) 100%);
+      --progress-gradient: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 55%, var(--tertiary) 100%);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Top HUD + Tab Strip */
+    .sticky-hud {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--surface-container-low) 94%, var(--background));
+      backdrop-filter: blur(10px);
+      border-bottom: var(--border-delicate);
+      box-shadow: var(--shadow-hud);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .hud-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .hud-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+    .hud-unit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      white-space: nowrap;
+    }
+    .hud-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .hud-stats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1.5px solid color-mix(in srgb, var(--tertiary) 28%, transparent);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-weight: 700;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+      border: 1.5px solid color-mix(in srgb, var(--secondary) 28%, transparent);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      border: 1px solid var(--outline-variant);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--progress-gradient);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    /* 4 Navigation Tabs */
+    .tab-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .tab-btn {
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-short) var(--ease-out);
+      text-align: center;
+      min-width: 0;
+    }
+    .tab-btn:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-primary-btn);
+    }
+    .tab-btn.is-done:not([aria-selected="true"]) {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: color-mix(in srgb, var(--positive) 40%, transparent);
+    }
+    .tab-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+    .tab-check {
+      display: none;
+      font-weight: 800;
+    }
+    .tab-btn.is-done .tab-check {
+      display: inline;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Banner (static header) */
+    .hero-header {
+      background: var(--hero-gradient);
+      border: var(--border-delicate);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg) var(--space-xl);
+      box-shadow: var(--shadow-indigo);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container-low);
+      color: var(--on-primary-container);
+      border: 1.5px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      margin-bottom: var(--space-sm);
+    }
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .hero-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      font-weight: 500;
+    }
+    .hero-device-badge {
+      background: var(--surface-container-low);
+      border: var(--border-delicate);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      text-align: center;
+      min-width: 170px;
+      box-shadow: var(--shadow-cyan);
+    }
+    .hero-device-svg {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto;
+      color: var(--primary);
+    }
+    .hero-device-stat {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--secondary);
+    }
+
+    /* Reminder callout (NO theory/cheat sheets, strictly 1-2 sentence topic focus) */
+    .topic-reminder {
+      background: var(--surface-container-low);
+      border: var(--border-delicate);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--shadow-cyan);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+    .topic-reminder-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--secondary);
+      margin-top: 2px;
+    }
+    .topic-reminder p {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 72ch;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-xl);
+    }
+    .tab-panel.is-active {
+      display: grid;
+      animation: panelFadeIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Exercise Section Wrapper */
+    .exercise-section {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+    .section-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .points-chip {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .practice-chip {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .section-instruction {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Question Cards */
+    .items-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-card {
+      background: var(--surface-container-low);
+      border: var(--border-delicate);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-indigo);
+      display: grid;
+      gap: var(--space-md);
+      transition: box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .q-card:nth-child(3n+2) { box-shadow: var(--shadow-cyan); }
+    .q-card:nth-child(3n+3) { box-shadow: var(--shadow-berry); }
+    .q-card.state-solved {
+      border-color: color-mix(in srgb, var(--positive) 45%, transparent);
+    }
+    .q-card.state-failed {
+      border-color: color-mix(in srgb, var(--error) 45%, transparent);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .q-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+    .q-pts-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      padding: 3px var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+    }
+    .q-pts-tag.is-full {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+    }
+    .q-pts-tag.is-half {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+    }
+    .q-pts-tag.is-zero {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .q-prompt {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .dialogue-box {
+      display: grid;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .dialogue-line {
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .dialogue-speaker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--primary);
+      margin-right: var(--space-xs);
+    }
+    .dialogue-speaker.speaker-b {
+      color: var(--secondary);
+    }
+    .blank-pill {
+      display: inline-block;
+      min-width: 72px;
+      border-bottom: 2.5px dashed var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      text-align: center;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Multiple Choice Option Buttons */
+    .options-grid {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .opt-btn {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      transform: translateY(-1px);
+    }
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+    .opt-btn:disabled {
+      cursor: default;
+    }
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .opt-btn.is-correct {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive);
+    }
+    .opt-btn.is-correct .opt-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .opt-btn.is-wrong {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error);
+      opacity: 0.82;
+    }
+    .opt-btn.is-wrong .opt-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Exercise 4 Text Input Row */
+    .ex4-form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .ex4-field-group {
+      flex: 1 1 240px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .ex4-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .ex4-input {
+      min-height: 46px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 2px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: box-shadow var(--dur-micro) var(--ease-out),
+                  background-color var(--dur-micro) var(--ease-out);
+    }
+    .ex4-input:focus {
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .ex4-input:disabled {
+      background: var(--surface-container);
+      opacity: 0.9;
+    }
+    .btn-primary, .btn-secondary, .btn-danger-outline {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform var(--dur-short) var(--ease-bounce),
+                  background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-primary-btn);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: default;
+      box-shadow: none;
+    }
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-cyan);
+    }
+    .btn-secondary:hover {
+      background: var(--secondary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-danger-outline {
+      background: var(--surface-container-low);
+      color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-danger-outline:hover {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-danger-outline.is-armed {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Feedback Banner */
+    .feedback-box {
+      display: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.fb-ok {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border: 1px solid color-mix(in srgb, var(--positive) 35%, transparent);
+    }
+    .feedback-box.fb-warn {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .feedback-box.fb-err {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+
+    /* Speaking Cards Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .speak-card {
+      background: var(--surface-container-low);
+      border: var(--border-delicate);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-indigo);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .speak-card:nth-child(3n+2) { box-shadow: var(--shadow-cyan); }
+    .speak-card:nth-child(3n+3) { box-shadow: var(--shadow-berry); }
+    .speak-card.is-checked {
+      border-color: var(--positive);
+      background: color-mix(in srgb, var(--positive-container) 35%, var(--surface-container-low));
+    }
+    .speak-card-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .speak-detail {
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.93rem;
+    }
+    .speak-detail p {
+      margin: 0;
+    }
+    .speak-label {
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .speak-label.role-b {
+      color: var(--secondary);
+    }
+    .target-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .target-chip {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-full);
+      padding: 2px var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .done-check-box {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .speak-toggle-btn {
+      min-height: 46px;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--primary);
+      background: var(--surface-container-low);
+      color: var(--primary);
+      font-weight: 800;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-short) var(--ease-bounce);
+    }
+    .speak-toggle-btn:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+    }
+    .speak-toggle-btn[aria-pressed="true"] {
+      background: var(--positive);
+      border-color: var(--positive);
+      color: var(--on-primary);
+    }
+
+    /* Macro Scenarios & Discussion Club (unscored practice) */
+    .practice-grid {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .practice-card {
+      background: var(--surface-container-low);
+      border: var(--border-delicate);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-cyan);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .practice-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 1.15rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .two-col-roles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .role-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .role-box h4 {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .role-box.team-b h4 {
+      color: var(--secondary);
+    }
+    .flow-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .debate-question {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    /* Bottom Action Footer */
+    .bottom-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--border-delicate);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-indigo);
+    }
+    .reset-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .reset-note {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 780px) {
+      .tab-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-header {
+        grid-template-columns: 1fr;
+        padding: var(--space-lg);
+      }
+      .hero-device-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-sm);
+        text-align: left;
+      }
+      .hero-device-svg {
+        margin: 0;
+        width: 32px;
+        height: 32px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+      }
+      .q-card, .speak-card, .practice-card {
+        padding: var(--space-md);
+      }
+      .hud-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .bottom-nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .bottom-nav .btn-primary,
+      .bottom-nav .btn-secondary {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Progress & Navigation HUD -->
+  <div class="sticky-hud" role="region" aria-label="Прогрес уроку та навігація">
+    <div class="hud-inner">
+      <div class="hud-top-row">
+        <div class="hud-brand">
+          <span class="hud-unit-pill">UNIT 91</span>
+          <span class="hud-title">«On the phone»</span>
+        </div>
+        <div class="hud-stats">
+          <span class="rank-badge" id="hud-rank" aria-live="polite">🌱 Початок є</span>
+          <span class="score-pill" id="hud-score" aria-live="polite">⭐ 0 / 600</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="600" aria-valuenow="0" id="hud-progress-track">
+        <div class="progress-fill" id="hud-progress-fill"></div>
+      </div>
+
+      <nav class="tab-nav" role="tablist" aria-label="Розділи уроку">
+        <button class="tab-btn" role="tab" id="tab-btn-grammar" aria-selected="true" aria-controls="panel-grammar" onclick="selectTab('grammar')">
+          <span class="tab-check" aria-hidden="true">✔</span>
+          <span>📅 Grammar</span>
+          <span class="tab-meta" id="tab-meta-grammar">0/300</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-vocab" aria-selected="false" aria-controls="panel-vocab" onclick="selectTab('vocab')">
+          <span class="tab-check" aria-hidden="true">✔</span>
+          <span>🧩 Vocabulary</span>
+          <span class="tab-meta" id="tab-meta-vocab">0/100</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-phrases" aria-selected="false" aria-controls="panel-phrases" onclick="selectTab('phrases')">
+          <span class="tab-check" aria-hidden="true">✔</span>
+          <span>💬 Phrases &amp; Dialogues</span>
+          <span class="tab-meta" id="tab-meta-phrases">0/100</span>
+        </button>
+        <button class="tab-btn" role="tab" id="tab-btn-speaking" aria-selected="false" aria-controls="panel-speaking" onclick="selectTab('speaking')">
+          <span class="tab-check" aria-hidden="true">✔</span>
+          <span>🎤 Speaking</span>
+          <span class="tab-meta" id="tab-meta-speaking">0/100</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <main class="page-grid">
+    <!-- Static Hero Banner -->
+    <header class="hero-header">
+      <div>
+        <span class="hero-kicker">CEFR A2 · ONLINE COMMUNICATION</span>
+        <h1 class="hero-title">Unit 91: <em>«On the phone»</em> — Практикум</h1>
+        <p class="hero-lede">Перевір граматику, лексику, діалоги та навички живого спілкування. За кожне завдання з першої спроби нараховується 10 балів, з другої — 5 балів.</p>
+      </div>
+      <div class="hero-device-badge" aria-hidden="true">
+        <svg class="hero-device-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="6" y="2" width="12" height="20" rx="2.5"></rect>
+          <path d="M10 18h4"></path>
+          <path d="M9 7.5a4.5 4.5 0 0 1 6 0"></path>
+          <path d="M10.75 10.25a2 2 0 0 1 2.5 0"></path>
+          <circle cx="12" cy="12.5" r="0.6" fill="currentColor"></circle>
+        </svg>
+        <span class="hero-device-stat" id="hero-completion-stat">Виконано: 0 / 60</span>
+      </div>
+    </header>
+
+    <!-- TAB 1: GRAMMAR (Exercises 3, 4, 5 = 300 pts) -->
+    <section class="tab-panel is-active" id="panel-grammar" role="tabpanel" aria-labelledby="tab-btn-grammar">
+      <div class="topic-reminder">
+        <svg class="topic-reminder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M12 16v-4"></path>
+          <path d="M12 8h.01"></path>
+        </svg>
+        <p><strong>Фокус розділу:</strong> у цьому блоці тренуємо <strong>Past Continuous</strong> (ствердження, заперечення, питання), узгодження з <strong>Past Simple</strong> та прийменники часу й зв'язку з Unit 91.</p>
+      </div>
+
+      <!-- Exercise 3 -->
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Exercise 3: Grammar Choice A/B</h2>
+          <div class="section-badges">
+            <span class="points-chip" id="score-chip-ex3">0 / 100 б.</span>
+          </div>
+        </div>
+        <p class="section-instruction">Прочитай пару речень та обери граматично правильний варіант. У кожній парі є лише одна типова помилка.</p>
+        <div class="items-list" id="ex3-container"></div>
+      </div>
+
+      <!-- Exercise 4 -->
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Exercise 4: Grammar Formation</h2>
+          <div class="section-badges">
+            <span class="points-chip" id="score-chip-ex4">0 / 100 б.</span>
+          </div>
+        </div>
+        <p class="section-instruction">Доповни кожне речення одним словом або короткою формою дієслова, використовуючи підказку в дужках. Підтримується клавіша Enter.</p>
+        <div class="items-list" id="ex4-container"></div>
+      </div>
+
+      <!-- Exercise 5 -->
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Exercise 5: Grammar in Context A/B</h2>
+          <div class="section-badges">
+            <span class="points-chip" id="score-chip-ex5">0 / 100 б.</span>
+          </div>
+        </div>
+        <p class="section-instruction">Обери речення, у якому граматичні структури та правила вживання з Unit 91 застосовано правильно.</p>
+        <div class="items-list" id="ex5-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: VOCABULARY (Exercise 1 = 100 pts) -->
+    <section class="tab-panel" id="panel-vocab" role="tabpanel" aria-labelledby="tab-btn-vocab">
+      <div class="topic-reminder">
+        <svg class="topic-reminder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+          <line x1="12" y1="18" x2="12.01" y2="18"></line>
+        </svg>
+        <p><strong>Фокус розділу:</strong> відпрацьовуємо активну лексику Unit 91 про дзвінки, соцмережі, технічні збої та дії зі смартфоном.</p>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Exercise 1: Vocabulary in Context</h2>
+          <div class="section-badges">
+            <span class="points-chip" id="score-chip-ex1">0 / 100 б.</span>
+          </div>
+        </div>
+        <p class="section-instruction">Обери одне слово або словосполучення (A, B або C), яке точно доповнює речення за змістом і граматикою.</p>
+        <div class="items-list" id="ex1-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PHRASES & DIALOGUES (Exercise 2 = 100 pts) -->
+    <section class="tab-panel" id="panel-phrases" role="tabpanel" aria-labelledby="tab-btn-phrases">
+      <div class="topic-reminder">
+        <svg class="topic-reminder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <p><strong>Фокус розділу:</strong> тренуємо типові фрази для онлайн-уроків, повідомлень, етикету листування та безпеки в мережі в живих діалогах.</p>
+      </div>
+
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Exercise 2: Functional Communication &amp; Dialogues</h2>
+          <div class="section-badges">
+            <span class="points-chip" id="score-chip-ex2">0 / 100 б.</span>
+          </div>
+        </div>
+        <p class="section-instruction">Прочитай початок діалогу та обери репліку співрозмовника B, яка логічно й граматично продовжує розмову.</p>
+        <div class="items-list" id="ex2-container"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SPEAKING (10 Pair Cards = 100 pts + Unscored Macro & Discussion) -->
+    <section class="tab-panel" id="panel-speaking" role="tabpanel" aria-labelledby="tab-btn-speaking">
+      <div class="topic-reminder">
+        <svg class="topic-reminder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+          <line x1="12" y1="19" x2="12" y2="23"></line>
+        </svg>
+        <p><strong>Фокус розділу:</strong> розіграйте 10 парних карток із лексикою та граматикою Unit 91 і відмічайте виконані чекбоксами. Сценарії та дискусії нижче — додаткова практика без балів.</p>
+      </div>
+
+      <!-- 10 Pair Cards -->
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">10 парних карток для говоріння</h2>
+          <div class="section-badges">
+            <span class="points-chip" id="score-chip-speaking">0 / 100 б.</span>
+          </div>
+        </div>
+        <p class="section-instruction">Працюйте в парах або по черзі за ролями A і B. Коли виконаєте умову «Готово, коли...», натисніть кнопку підтвердження під карткою.</p>
+        <div class="card-grid" id="speaking-cards-container"></div>
+      </div>
+
+      <!-- 3 Macro Scenarios -->
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Макро-сценарії (рольові ситуації)</h2>
+          <div class="section-badges">
+            <span class="practice-chip">Без балів, для практики</span>
+          </div>
+        </div>
+        <p class="section-instruction">Розгорнуті діалоги на 3–5 хвилин для поєднання лексики Unit 91 та Past Continuous у реалістичній ситуації.</p>
+        <div class="practice-grid" id="macro-container"></div>
+      </div>
+
+      <!-- 3 Discussion Club Topics -->
+      <div class="exercise-section">
+        <div class="section-head">
+          <h2 class="section-title">Дискусійний клуб</h2>
+          <div class="section-badges">
+            <span class="practice-chip">Без балів, для практики</span>
+          </div>
+        </div>
+        <p class="section-instruction">Обговоріть три теми про цифрове спілкування та екранний час, використовуючи опорні фрази й аргументи команд.</p>
+        <div class="practice-grid" id="discussion-container"></div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation & Reset -->
+    <nav class="bottom-nav" aria-label="Керування уроком">
+      <div class="reset-group">
+        <button type="button" class="btn-danger-outline" id="btn-reset" onclick="handleResetClick(this)">
+          Почати спочатку
+        </button>
+        <span class="reset-note" id="reset-status">Прогрес зберігається автоматично</span>
+      </div>
+      <button type="button" class="btn-secondary" id="btn-next-tab" onclick="goNextTab()">
+        Далі: Vocabulary →
+      </button>
+    </nav>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const UNIT_ID = 91;
+    const TAB_ORDER = [`grammar`, `vocab`, `phrases`, `speaking`];
+    const TAB_LABELS = {
+      grammar: `Grammar`,
+      vocab: `Vocabulary`,
+      phrases: `Phrases & Dialogues`,
+      speaking: `Speaking`
+    };
+    const LETTERS = [`A`, `B`, `C`];
+
+    /* ================== EXERCISE DATA ================== */
+
+    const EX1_ITEMS = [
+      {
+        id: `ex1_1`,
+        prompt: `I put my mom on ___ so I can call her by pressing just one button.`,
+        options: [
+          { text: `speed dial`, correct: true },
+          { text: `screen time`, correct: false },
+          { text: `voice message`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_2`,
+        prompt: `Click this link to ___ to the school Wi-Fi network.`,
+        options: [
+          { text: `connect`, correct: true },
+          { text: `swipe`, correct: false },
+          { text: `lag`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_3`,
+        prompt: `Don't use the same password for every account if you don't want to ___.`,
+        options: [
+          { text: `get hacked`, correct: true },
+          { text: `video call`, correct: false },
+          { text: `send reactions`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_4`,
+        prompt: `___ left on the screen to see the next photo from our trip.`,
+        options: [
+          { text: `Swipe`, correct: true },
+          { text: `Lag`, correct: false },
+          { text: `Bug`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_5`,
+        prompt: `I can't hear what the teacher is saying because the sound is ___ during the Zoom call.`,
+        options: [
+          { text: `lagging`, correct: true },
+          { text: `scrolling`, correct: false },
+          { text: `entering`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_6`,
+        prompt: `My cousin is always ___: she spends six hours a day chatting and watching videos.`,
+        options: [
+          { text: `on the phone`, correct: true },
+          { text: `in the battery`, correct: false },
+          { text: `out of Wi-Fi`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_7`,
+        prompt: `My hands are busy carrying heavy bags, so I will ___ instead of typing.`,
+        options: [
+          { text: `send a voice message`, correct: true },
+          { text: `scroll the feed`, correct: false },
+          { text: `update software`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_8`,
+        prompt: `Please ___ our online lesson at 4 pm using the meeting link.`,
+        options: [
+          { text: `join`, correct: true },
+          { text: `bug`, correct: false },
+          { text: `hack`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_9`,
+        prompt: `My friends always send heart ___ to my holiday stories on Instagram.`,
+        options: [
+          { text: `reactions`, correct: true },
+          { text: `passwords`, correct: false },
+          { text: `chargers`, correct: false }
+        ]
+      },
+      {
+        id: `ex1_10`,
+        prompt: `This old game starts to ___ and freeze whenever too many players open it.`,
+        options: [
+          { text: `bug`, correct: true },
+          { text: `DM`, correct: false },
+          { text: `dial`, correct: false }
+        ]
+      }
+    ];
+
+    const EX2_ITEMS = [
+      {
+        id: `ex2_1`,
+        speakerA: `Hello, Mia? Can you hear me? I can't hear anything!`,
+        speakerBPrefix: `Oh, sorry! `,
+        speakerBSuffix: `.`,
+        options: [
+          { text: `My microphone was muted`, correct: true },
+          { text: `I'm scrolling my feed`, correct: false },
+          { text: `Don't use all caps`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_2`,
+        speakerA: `Why did you leave the Zoom lesson so suddenly?`,
+        speakerBPrefix: ``,
+        speakerBSuffix: `, so I had to wait for the Wi-Fi to come back.`,
+        options: [
+          { text: `My connection was cut`, correct: true },
+          { text: `I put you on speed dial`, correct: false },
+          { text: `You sent a video message`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_3`,
+        speakerA: `Look, my phone screen went completely black!`,
+        speakerBPrefix: ``,
+        speakerBSuffix: `? Here, take my charger and plug it into that socket.`,
+        options: [
+          { text: `Is your battery flat`, correct: true },
+          { text: `Are you reading a book`, correct: false },
+          { text: `Did you swipe right`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_4`,
+        speakerA: `I'm sorry I missed your call an hour ago.`,
+        speakerBPrefix: ``,
+        speakerBSuffix: ` I just wanted to ask about tomorrow's homework.`,
+        options: [
+          { text: `That's totally fine, don't worry.`, correct: true },
+          { text: `Yes, my phone is out of work.`, correct: false },
+          { text: `I'll get hacked right now.`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_5`,
+        speakerA: `Should I send a funny emoji and slang in a message to our school headmaster?`,
+        speakerBPrefix: ``,
+        speakerBSuffix: `! Always think of your audience before texting.`,
+        options: [
+          { text: `Definitely not`, correct: true },
+          { text: `Yes, use all caps`, correct: false },
+          { text: `Send it at three in the morning`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_6`,
+        speakerA: `Can I send you a quick text or should I call you?`,
+        speakerBPrefix: ``,
+        speakerBSuffix: ` — I'll read it as soon as the meeting finishes.`,
+        options: [
+          { text: `Just DM me`, correct: true },
+          { text: `Your image is lagging`, correct: false },
+          { text: `The app is buggy`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_7`,
+        speakerA: `Why are you writing your email in ALL CAPS?`,
+        speakerBPrefix: `Oops, my Caps Lock was on! `,
+        speakerBSuffix: `.`,
+        options: [
+          { text: `I didn't mean to look angry`, correct: true },
+          { text: `I need to connect to the charger`, correct: false },
+          { text: `I was video calling my aunt`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_8`,
+        speakerA: `I want to buy concert tickets online using the café's free Wi-Fi.`,
+        speakerBPrefix: ``,
+        speakerBSuffix: `! Public networks are not safe for confidential information.`,
+        options: [
+          { text: `Wait, don't do that`, correct: true },
+          { text: `Great, use the same password`, correct: false },
+          { text: `Click on every pop-up link`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_9`,
+        speakerA: `I spend nine hours a day scrolling TikTok and I feel really tired.`,
+        speakerBPrefix: ``,
+        speakerBSuffix: ` — let's go for a walk in the park without our phones.`,
+        options: [
+          { text: `Maybe you should limit your screen time`, correct: true },
+          { text: `You should update your camera`, correct: false },
+          { text: `Try using speed dial more often`, correct: false }
+        ]
+      },
+      {
+        id: `ex2_10`,
+        speakerA: `Can you see the photos I sent in the group chat?`,
+        speakerBPrefix: ``,
+        speakerBSuffix: `, the internet is very slow here so they aren't loading.`,
+        options: [
+          { text: `Not yet`, correct: true },
+          { text: `Yes, I was sleeping`, correct: false },
+          { text: `No, my battery is full`, correct: false }
+        ]
+      }
+    ];
+
+    const EX3_ITEMS = [
+      {
+        id: `ex3_1`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `Anna and Tom were video calling their cousins yesterday at 5 pm.`, correct: true },
+          { text: `Anna and Tom was video calling their cousins yesterday at 5 pm.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_2`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `I was sending voice messages to my tutor all morning.`, correct: true },
+          { text: `I was send voice messages to my tutor all morning.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_3`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `I wasn't scrolling social media during the lesson.`, correct: true },
+          { text: `I weren't scrolling social media during the lesson.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_4`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `The teacher was sending online materials to students yesterday evening.`, correct: true },
+          { text: `The teacher sending online materials to students yesterday evening.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_5`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `We were having a noisy Zoom meeting when the Wi-Fi stopped.`, correct: true },
+          { text: `We were haveing a noisy Zoom meeting when the Wi-Fi stopped.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_6`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `The students were writing a short message to their teacher at noon.`, correct: true },
+          { text: `The students were writeing a short message to their teacher at noon.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_7`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `Were you chatting on the phone at midnight yesterday?`, correct: true },
+          { text: `Was you chatting on the phone at midnight yesterday?`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_8`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `What were you doing after the online lesson yesterday?`, correct: true },
+          { text: `What you were doing after the online lesson yesterday?`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_9`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `My brother was on the phone for two hours last night.`, correct: true },
+          { text: `My brother was in the phone for two hours last night.`, correct: false }
+        ]
+      },
+      {
+        id: `ex3_10`,
+        prompt: `Обери граматично правильне речення:`,
+        options: [
+          { text: `She wasn't able to connect to the school Wi-Fi network.`, correct: true },
+          { text: `She wasn't able to connect in the school Wi-Fi network.`, correct: false }
+        ]
+      }
+    ];
+
+    const EX4_ITEMS = [
+      {
+        id: `ex4_1`,
+        before: `At 8 pm yesterday, I `,
+        after: ` (watch) an educational video on my tablet.`,
+        accepted: [`was watching`]
+      },
+      {
+        id: `ex4_2`,
+        before: `They `,
+        after: ` (not / listen) to music because their headphones were broken.`,
+        accepted: [`were not listening`, `weren't listening`]
+      },
+      {
+        id: `ex4_3`,
+        before: `What `,
+        after: ` (you / do) when the internet connection suddenly stopped?`,
+        accepted: [`were you doing`]
+      },
+      {
+        id: `ex4_4`,
+        before: `My sister and I `,
+        after: ` (make) pizza at home yesterday evening.`,
+        accepted: [`were making`]
+      },
+      {
+        id: `ex4_5`,
+        before: `Why `,
+        after: ` (he / cry) during the phone call with his friend?`,
+        accepted: [`was he crying`]
+      },
+      {
+        id: `ex4_6`,
+        before: `The video image `,
+        after: ` (lag) all morning, so I couldn't see the board.`,
+        accepted: [`was lagging`]
+      },
+      {
+        id: `ex4_7`,
+        before: `She `,
+        after: ` (not / text) while crossing the busy street.`,
+        accepted: [`was not texting`, `wasn't texting`]
+      },
+      {
+        id: `ex4_8`,
+        before: ``,
+        after: ` (they / swim) in the pool yesterday at three o'clock?`,
+        accepted: [`were they swimming`]
+      },
+      {
+        id: `ex4_9`,
+        before: `Our classmates `,
+        after: ` (chat) online about the project all afternoon.`,
+        accepted: [`were chatting`]
+      },
+      {
+        id: `ex4_10`,
+        before: `He `,
+        after: ` (not / play) video games at midnight; he was sleeping.`,
+        accepted: [`was not playing`, `wasn't playing`]
+      }
+    ];
+
+    const EX5_ITEMS = [
+      {
+        id: `ex5_1`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `He was playing the guitar when his mom came home.`, correct: true },
+          { text: `He was playing the guitar when his mom was come home.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_2`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `I was walking home when I saw a bright rainbow.`, correct: true },
+          { text: `I was walking home when I seen a bright rainbow.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_3`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `My phone battery went flat fifteen minutes ago.`, correct: true },
+          { text: `My phone battery went flat fifteen minutes last.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_4`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `The sound was lagging during the English lesson.`, correct: true },
+          { text: `The sound was lagging ago the English lesson.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_5`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `We had a long video call with our grandparents last Monday.`, correct: true },
+          { text: `We had a long video call with our grandparents ago Monday.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_6`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `She created her first study blog in June.`, correct: true },
+          { text: `She created her first study blog on June.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_7`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `I couldn't stop scrolling the funny videos before sleep.`, correct: true },
+          { text: `I couldn't stop to scrolling the funny videos before sleep.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_8`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `Don't use all caps when you write to your teacher.`, correct: true },
+          { text: `Don't using all caps when you write to your teacher.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_9`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `Mark wasn't texting while riding his bike.`, correct: true },
+          { text: `Mark didn't was texting while riding his bike.`, correct: false }
+        ]
+      },
+      {
+        id: `ex5_10`,
+        prompt: `Обери правильне речення в контексті:`,
+        options: [
+          { text: `Did you try online education during the lockdown?`, correct: true },
+          { text: `Did you tried online education during the lockdown?`, correct: false }
+        ]
+      }
+    ];
+
+    const SPEAKING_CARDS = [
+      {
+        id: `sp_1`,
+        title: `Відеодзвінок зависає`,
+        situation: `Ви обговорюєте домашнє завдання по відеозв'язку, але інтернет раптово погіршується.`,
+        studentA: `Поясни, що зображення та звук гальмують, і попроси партнера перевірити мікрофон.`,
+        studentB: `Погодься, перевір підключення до Wi-Fi та запропонуй надіслати голосове повідомлення замість дзвінка.`,
+        use: [`to video call`, `is lagging`, `unmute the microphone`, `send a voice message`],
+        doneWhen: `Кожен учень поставив і відповів щонайменше на 2 запитання та запропонував рішення проблеми.`
+      },
+      {
+        id: `sp_2`,
+        title: `Вчора о 19:00 (Past Continuous)`,
+        situation: `Учень A дзвонив учню B учора ввечері, але той не брав слухавку.`,
+        studentA: `Запитай, що партнер робив учора о 19:00, о 20:30 та чому не відповідав на дзвінки.`,
+        studentB: `Вибачся та розкажи, що ти робив у цей час (гортав стрічку, готував вечерю або був на дзвінку).`,
+        use: [`What were you doing...?`, `I was...`, `to be on the phone`, `to scroll`],
+        doneWhen: `Обидва учні використали щонайменше по 3 речення в Past Continuous.`
+      },
+      {
+        id: `sp_3`,
+        title: `Батарея сіла перед уроком`,
+        situation: `За 5 хвилин до онлайн-уроку в Zoom на телефоні учня A залишився 1% заряду.`,
+        studentA: `Опиши проблему другу й попроси позичити зарядний пристрій або підказати, де є розетка.`,
+        studentB: `Дай пораду, як швидко під'єднатися до уроку з іншого пристрою або знайти розетку.`,
+        use: [`battery is flat`, `charger`, `socket`, `to join`],
+        doneWhen: `Партнери розіграли діалог до моменту успішного під'єднання до уроку.`
+      },
+      {
+        id: `sp_4`,
+        title: `Злам сторінки в соцмережі`,
+        situation: `Учень A не може увійти у свій профіль в Instagram — здається, акаунт зламали.`,
+        studentA: `Розкажи, що сталося (ти забув вийти з акаунта в бібліотеці або використав однаковий пароль).`,
+        studentB: `Заспокой партнера та дай 3 поради з кібербезпеки (унікальний пароль, оновлення, обережність із кліками).`,
+        use: [`to get hacked`, `to enter`, `unique password`, `update software`],
+        doneWhen: `Названо причину зламу й узгоджено 3 кроки для захисту акаунта.`
+      },
+      {
+        id: `sp_5`,
+        title: `Повідомлення директору школи`,
+        situation: `Учень A хоче написати повідомлення директору щодо екскурсії, але порушує етикет листування.`,
+        studentA: `Запропонуй чернетку зі смайлами, сленгом і ВЕЛИКИМИ ЛІТЕРАМИ (all caps).`,
+        studentB: `Виправ текст партнера, пояснивши правила етикету (аудиторія, перевірка перед відправкою, час).`,
+        use: [`all caps`, `think of your audience`, `re-read before sending`, `to DM`],
+        doneWhen: `Чернетку виправлено за щонайменше 3 правилами телефонного етикету.`
+      },
+      {
+        id: `sp_6`,
+        title: `Безпечний Wi-Fi у кав'ярні`,
+        situation: `Ви сидите в кав'ярні, і учень A хоче оплатити квитки через відкритий публічний Wi-Fi.`,
+        studentA: `Поясни, що тобі терміново треба ввести конфіденційні дані, щоб встигнути купити квитки.`,
+        studentB: `Попередь про ризики публічної мережі та запропонуй безпечнішу альтернативу.`,
+        use: [`public Wi-Fi`, `confidential information`, `access`, `to harm`],
+        doneWhen: `Учень B навів 2 аргументи проти публічної мережі, а учень A змінив рішення.`
+      },
+      {
+        id: `sp_7`,
+        title: `Занадто багато екранного часу`,
+        situation: `Учень A скаржиться, що проводить у телефоні по 8 годин на день і почувається втомленим.`,
+        studentA: `Опиши, на що йде найбільше часу (гортання стрічки, реакції на сторіз, ігри).`,
+        studentB: `Поділися 3 ідеями, як повернутися до офлайн-життя (книги, спорт, живі зустрічі).`,
+        use: [`offline`, `limit screen time`, `to scroll`, `reactions`],
+        doneWhen: `Партнери склали спільний план на вечір без смартфонів.`
+      },
+      {
+        id: `sp_8`,
+        title: `Швидкий набір і телефонні звички`,
+        situation: `Ви порівнюєте, кому найчастіше телефонуєте та як користуєтеся смартфоном.`,
+        studentA: `Розпитай партнера, хто в нього на швидкому наборі та що він обирає: свайпати фото, слати голосові чи дзвонити з відео.`,
+        studentB: `Дай розгорнуті відповіді з прикладами з минулого тижня у Past Continuous.`,
+        use: [`speed dial`, `to swipe`, `send a voice message`, `to video call`],
+        doneWhen: `Кожен учень розповів про 2 власні звички та поставив 2 уточнювальні запитання.`
+      },
+      {
+        id: `sp_9`,
+        title: `Проблема з навчальним додатком`,
+        situation: `Новий додаток постійно глючить на телефоні учня A перед виконанням тесту.`,
+        studentA: `Опиши, що саме ти робив, коли програма почала зависати (Past Continuous + when).`,
+        studentB: `Зіграй роль техпідтримки: розпитай деталі, порадь оновити програму або перезавантажити пристрій.`,
+        use: [`to bug`, `out of work`, `update software`, `to connect`],
+        doneWhen: `Проблему описано в минулому часі й надано щонайменше 2 технічні поради.`
+      },
+      {
+        id: `sp_10`,
+        title: `Історія про обірваний зв'язок`,
+        situation: `Учора під час важливого онлайн-виступу в учня A раптово зник інтернет.`,
+        studentA: `Розкажи, що відбувалося в той момент (що робили однокласники, що казав учитель, як зник зв'язок).`,
+        studentB: `Підтримай співрозмовника, постав 3 запитання про деталі та поділися схожим випадком.`,
+        use: [`connection was cut`, `during the lesson`, `to join`, `yesterday at...`],
+        doneWhen: `Прозвучали дві короткі історії з чітким використанням Past Continuous.`
+      }
+    ];
+
+    const MACRO_SCENARIOS = [
+      {
+        title: `Сценарій 1: Порятунок онлайн-презентації проєкту`,
+        context: `За 15 хвилин до командного захисту проєкту в Zoom у одного учасника завис ноутбук, а в іншого зник звук. Потрібно швидко домовитися, як провести презентацію без зриву.`,
+        roleA: {
+          title: `Учень A — Тімлід команди`,
+          goal: `Перевірити технічний стан команди, перерозподілити слайди та надіслати резервне посилання.`,
+          vocab: [`to join`, `connection was cut`, `is lagging`, `to video call`]
+        },
+        roleB: {
+          title: `Учень B — Спікер із технічними збоями`,
+          goal: `Пояснити, що батарея майже сіла й мікрофон глючить, та під'єднатися з іншого пристрою.`,
+          vocab: [`battery is flat`, `to bug`, `unmute the microphone`, `to connect`]
+        },
+        flow: [
+          `Привітання та швидка перевірка звуку й зображення.`,
+          `Опис технічної несправності в момент її появи (Past Continuous).`,
+          `Пропозиція запасного плану (голосове повідомлення або інший гаджет).`,
+          `Узгодження ролей і перевірка фінального підключення.`
+        ]
+      },
+      {
+        title: `Сценарій 2: Цифровий детектив — підозріле повідомлення`,
+        context: `Учень B отримав у приватних повідомленнях посилання з обіцянкою безкоштовної музики й ігор. Учень A має переконати друга перевірити безпеку перед кліком.`,
+        roleA: {
+          title: `Учень A — Кіберконсультант`,
+          goal: `Пояснити ризики підозрілих посилань, перевірити налаштування паролів і дати чіткий план захисту.`,
+          vocab: [`to get hacked`, `be careful where you click`, `unique password`, `update software`]
+        },
+        roleB: {
+          title: `Учень B — Отримувач повідомлення`,
+          goal: `Пояснити, чому пропозиція здається привабливою, поставити 2 запитання про захист даних та змінити пароль.`,
+          vocab: [`to DM`, `confidential information`, `to harm`, `app`]
+        },
+        flow: [
+          `Показ отриманого повідомлення та перша реакція.`,
+          `Аналіз ознак небезпечного сайту чи додатка.`,
+          `Обговорення правил надійного пароля (цифри, великі й малі літери).`,
+          `Перевірка безпеки домашнього та публічного Wi-Fi.`
+        ]
+      },
+      {
+        title: `Сценарій 3: Вихідні без гаджетів (Offline Challenge)`,
+        context: `Двоє друзів домовилися провести суботу офлайн, а ввечері обговорюють, чим займалися протягом дня замість гортання стрічки.`,
+        roleA: {
+          title: `Учень A — Ініціатор челенджу`,
+          goal: `Розпитати друга, як минув день без телефону, і поділитися власними враженнями.`,
+          vocab: [`offline`, `limit screen time`, `to scroll`, `yesterday at...`]
+        },
+        roleB: {
+          title: `Учень B — Учасник челенджу`,
+          goal: `Зізнатися, коли хотілося перевірити сповіщення, та розповісти в Past Continuous про свої заняття офлайн.`,
+          vocab: [`to be on the phone`, `reactions`, `meeting in person`, `I was reading / playing...`]
+        },
+        flow: [
+          `Початок розмови та перші враження від дня без смартфона.`,
+          `Розповідь про ранкові й денні заняття (Past Continuous).`,
+          `Момент спокуси перевірити соцмережі та як вдалося втриматися.`,
+          `Плани на наступний вихідний офлайн.`
+        ]
+      }
+    ];
+
+    const DISCUSSION_TOPICS = [
+      {
+        title: `Тема 1: Чи став офлайн новою розкішшю у 21 столітті?`,
+        question: `Is living offline a new luxury, or is staying connected all the time better for teenagers and adults?`,
+        chunks: [`In my opinion...`, `On the one hand...`, `To limit screen time`, `Spending time in person`, `I agree / disagree because...`],
+        teamA: [
+          `Постійне гортання стрічки забирає 7–12 годин на день і шкодить ментальному здоров'ю.`,
+          `Живі зустрічі, читання книг і прогулянки без телефону дають справжнє відновлення.`
+        ],
+        teamB: [
+          `Смартфон об'єднує навчання, роботу, навігацію та спілкування в одному зручному пристрої.`,
+          `Відеодзвінки й повідомлення дозволяють підтримувати зв'язок із близькими на відстані.`
+        ],
+        prompts: [
+          `Скільки годин на день ти зазвичай проводиш у телефоні?`,
+          `Яке заняття офлайн приносить тобі найбільше задоволення?`
+        ]
+      },
+      {
+        title: `Тема 2: Голосові повідомлення чи текстові повідомлення (DM)?`,
+        question: `Are voice messages better and faster than text messages, or are they inconvenient?`,
+        chunks: [`It depends on the situation`, `Send a voice message`, `Read and re-read`, `Think of your audience`, `I prefer... because...`],
+        teamA: [
+          `Голосове повідомлення економить час, коли потрібно пояснити багато деталей або зайняті руки.`,
+          `Живий голос краще передає настрій та інтонацію, ніж сухий текст.`
+        ],
+        teamB: [
+          `Текст можна швидко прочитати будь-де — на уроці, у транспорті чи без навушників.`,
+          `Перед надсиланням текст можна перечитати, виправити помилки й дотриматися етикету.`
+        ],
+        prompts: [
+          `Кому ти б ніколи не надіслав голосове повідомлення?`,
+          `Що в чужих повідомленнях заважає найбільше: ALL CAPS, нічний час чи довгі аудіо?`
+        ]
+      },
+      {
+        title: `Тема 3: Онлайн-навчання проти занять у класі`,
+        question: `Can video lessons replace face-to-face classes, or do technical problems ruin the experience?`,
+        chunks: [`During the online lesson`, `The sound was lagging`, `Connection was cut`, `In the classroom`, `From my experience...`],
+        teamA: [
+          `Можна приєднатися до уроку з будь-якого місця і не витрачати час на дорогу.`,
+          `У мережі зручно миттєво ділитися матеріалами, відео та нотатками.`
+        ],
+        teamB: [
+          `Під час онлайн-уроків зображення й звук часто гальмують, а зв'язок може обірватися.`,
+          `У класі легше тримати увагу, коли поруч немає спокуси гортати соцмережі.`
+        ],
+        prompts: [
+          `Які технічні труднощі найбільше заважали тобі на онлайн-уроках?`,
+          `Яка програма для відеодзвінків здається тобі найнадійнішою і чому?`
+        ]
+      }
+    ];
+
+    /* ================== APPLICATION STATE ================== */
+
+    let appState = createInitialState();
+
+    function shuffleIndices(len) {
+      const arr = [];
+      for (let i = 0; i < len; i++) arr.push(i);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+      }
+      return arr;
+    }
+
+    function createInitialState() {
+      const optionOrders = {};
+      EX1_ITEMS.forEach(item => { optionOrders[item.id] = shuffleIndices(item.options.length); });
+      EX2_ITEMS.forEach(item => { optionOrders[item.id] = shuffleIndices(item.options.length); });
+      EX3_ITEMS.forEach(item => { optionOrders[item.id] = shuffleIndices(item.options.length); });
+      EX5_ITEMS.forEach(item => { optionOrders[item.id] = shuffleIndices(item.options.length); });
+
+      return {
+        unit: UNIT_ID,
+        activeTab: `grammar`,
+        optionOrders: optionOrders,
+        mcState: {},
+        ex4State: {},
+        speakingChecked: {}
+      };
+    }
+
+    function sanitizeLoadedState(loaded) {
+      const fresh = createInitialState();
+      if (!loaded || typeof loaded !== `object` || loaded.unit !== UNIT_ID) {
+        return fresh;
+      }
+      if (TAB_ORDER.includes(loaded.activeTab)) {
+        fresh.activeTab = loaded.activeTab;
+      }
+      if (loaded.optionOrders && typeof loaded.optionOrders === `object`) {
+        Object.keys(fresh.optionOrders).forEach(key => {
+          const savedOrder = loaded.optionOrders[key];
+          const expectedLen = fresh.optionOrders[key].length;
+          if (Array.isArray(savedOrder) && savedOrder.length === expectedLen) {
+            fresh.optionOrders[key] = savedOrder;
+          }
+        });
+      }
+      if (loaded.mcState && typeof loaded.mcState === `object`) {
+        fresh.mcState = loaded.mcState;
+      }
+      if (loaded.ex4State && typeof loaded.ex4State === `object`) {
+        fresh.ex4State = loaded.ex4State;
+      }
+      if (loaded.speakingChecked && typeof loaded.speakingChecked === `object`) {
+        fresh.speakingChecked = loaded.speakingChecked;
+      }
+      return fresh;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          /* ignore transient save errors */
+        }
+      }
+    }
+
+    /* ================== RENDERING FUNCTIONS ================== */
+
+    function renderMcExercise(containerId, items, sectionKind) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      items.forEach((item, idx) => {
+        const st = appState.mcState[item.id] || { attempts: 0, wrongIndices: [], finished: false, points: 0 };
+        const order = appState.optionOrders[item.id] || shuffleIndices(item.options.length);
+
+        const card = document.createElement(`article`);
+        card.className = `q-card`;
+        if (st.finished && st.points > 0) card.classList.add(`state-solved`);
+        if (st.finished && st.points === 0) card.classList.add(`state-failed`);
+
+        const header = document.createElement(`div`);
+        header.className = `q-header`;
+        const numSpan = document.createElement(`span`);
+        numSpan.className = `q-num`;
+        numSpan.textContent = `Завдання ` + (idx + 1) + ` з ` + items.length;
+
+        const ptsSpan = document.createElement(`span`);
+        ptsSpan.className = `q-pts-tag`;
+        if (st.finished) {
+          ptsSpan.textContent = `+` + st.points + ` б.`;
+          if (st.points === 10) ptsSpan.classList.add(`is-full`);
+          else if (st.points === 5) ptsSpan.classList.add(`is-half`);
+          else ptsSpan.classList.add(`is-zero`);
+        } else {
+          ptsSpan.textContent = `10 б.`;
+        }
+
+        header.appendChild(numSpan);
+        header.appendChild(ptsSpan);
+        card.appendChild(header);
+
+        if (sectionKind === `dialogue`) {
+          const dBox = document.createElement(`div`);
+          dBox.className = `dialogue-box`;
+
+          const lineA = document.createElement(`p`);
+          lineA.className = `dialogue-line`;
+          const spA = document.createElement(`span`);
+          spA.className = `dialogue-speaker`;
+          spA.textContent = `Speaker A:`;
+          lineA.appendChild(spA);
+          lineA.appendChild(document.createTextNode(` "` + item.speakerA + `"`));
+
+          const lineB = document.createElement(`p`);
+          lineB.className = `dialogue-line`;
+          const spB = document.createElement(`span`);
+          spB.className = `dialogue-speaker speaker-b`;
+          spB.textContent = `Speaker B:`;
+          lineB.appendChild(spB);
+          lineB.appendChild(document.createTextNode(` "` + item.speakerBPrefix));
+          const blank = document.createElement(`span`);
+          blank.className = `blank-pill`;
+          blank.textContent = `________`;
+          lineB.appendChild(blank);
+          lineB.appendChild(document.createTextNode(item.speakerBSuffix + `"`));
+
+          dBox.appendChild(lineA);
+          dBox.appendChild(lineB);
+          card.appendChild(dBox);
+        } else {
+          const p = document.createElement(`p`);
+          p.className = `q-prompt`;
+          const parts = item.prompt.split(`___`);
+          if (parts.length > 1) {
+            p.appendChild(document.createTextNode(parts[0]));
+            const blank = document.createElement(`span`);
+            blank.className = `blank-pill`;
+            blank.textContent = `________`;
+            p.appendChild(blank);
+            p.appendChild(document.createTextNode(parts.slice(1).join(`___`)));
+          } else {
+            p.textContent = item.prompt;
+          }
+          card.appendChild(p);
+        }
+
+        const optsDiv = document.createElement(`div`);
+        optsDiv.className = `options-grid`;
+
+        order.forEach((origIdx, slotIdx) => {
+          const opt = item.options[origIdx];
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `opt-btn`;
+
+          const wasWrong = Array.isArray(st.wrongIndices) && st.wrongIndices.includes(origIdx);
+          if (wasWrong) {
+            btn.classList.add(`is-wrong`);
+            btn.disabled = true;
+          }
+          if (st.finished) {
+            btn.disabled = true;
+            if (opt.correct) {
+              btn.classList.add(`is-correct`);
+            }
+          }
+
+          btn.setAttribute(`onclick`, `handleMcChoice('${item.id}', ${origIdx}, '${containerId}', '${sectionKind}')`);
+
+          const letterSpan = document.createElement(`span`);
+          letterSpan.className = `opt-letter`;
+          letterSpan.textContent = LETTERS[slotIdx] || ``;
+
+          const textSpan = document.createElement(`span`);
+          textSpan.textContent = opt.text;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+          optsDiv.appendChild(btn);
+        });
+
+        card.appendChild(optsDiv);
+
+        const fb = document.createElement(`div`);
+        fb.className = `feedback-box`;
+        if (st.finished && st.points > 0) {
+          fb.classList.add(`is-visible`, `fb-ok`);
+          fb.textContent = st.points === 10
+            ? `Чудово! Правильно з першої спроби (+10 б.).`
+            : `Правильно з другої спроби (+5 б.).`;
+        } else if (st.finished && st.points === 0) {
+          const correctOpt = item.options.find(o => o.correct);
+          fb.classList.add(`is-visible`, `fb-err`);
+          fb.textContent = `Спроби вичерпано (0 б.). Правильна відповідь: «` + (correctOpt ? correctOpt.text : ``) + `».`;
+        } else if (st.attempts === 1) {
+          fb.classList.add(`is-visible`, `fb-warn`);
+          fb.textContent = `Не зовсім. Спробуй ще раз — за другу спробу 5 балів.`;
+        }
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderEx4() {
+      const container = document.getElementById(`ex4-container`);
+      if (!container) return;
+      container.innerHTML = ``;
+
+      EX4_ITEMS.forEach((item, idx) => {
+        const st = appState.ex4State[item.id] || { attempts: 0, finished: false, points: 0, userValue: `` };
+
+        const card = document.createElement(`article`);
+        card.className = `q-card`;
+        if (st.finished && st.points > 0) card.classList.add(`state-solved`);
+        if (st.finished && st.points === 0) card.classList.add(`state-failed`);
+
+        const header = document.createElement(`div`);
+        header.className = `q-header`;
+        const numSpan = document.createElement(`span`);
+        numSpan.className = `q-num`;
+        numSpan.textContent = `Завдання ` + (idx + 1) + ` з ` + EX4_ITEMS.length;
+
+        const ptsSpan = document.createElement(`span`);
+        ptsSpan.className = `q-pts-tag`;
+        if (st.finished) {
+          ptsSpan.textContent = `+` + st.points + ` б.`;
+          if (st.points === 10) ptsSpan.classList.add(`is-full`);
+          else if (st.points === 5) ptsSpan.classList.add(`is-half`);
+          else ptsSpan.classList.add(`is-zero`);
+        } else {
+          ptsSpan.textContent = `10 б.`;
+        }
+        header.appendChild(numSpan);
+        header.appendChild(ptsSpan);
+        card.appendChild(header);
+
+        const p = document.createElement(`p`);
+        p.className = `q-prompt`;
+        if (item.before) p.appendChild(document.createTextNode(item.before));
+        const blank = document.createElement(`span`);
+        blank.className = `blank-pill`;
+        blank.textContent = st.finished && st.points > 0 && st.userValue ? st.userValue : `________`;
+        p.appendChild(blank);
+        p.appendChild(document.createTextNode(item.after));
+        card.appendChild(p);
+
+        const formRow = document.createElement(`div`);
+        formRow.className = `ex4-form-row`;
+
+        const fieldGroup = document.createElement(`div`);
+        fieldGroup.className = `ex4-field-group`;
+
+        const label = document.createElement(`label`);
+        label.className = `ex4-label`;
+        label.setAttribute(`for`, `input-${item.id}`);
+        label.textContent = `Впиши відповідь (1 слово або коротка фраза):`;
+
+        const input = document.createElement(`input`);
+        input.type = `text`;
+        input.className = `ex4-input`;
+        input.id = `input-${item.id}`;
+        input.value = st.userValue || ``;
+        input.autocomplete = `off`;
+        input.spellcheck = false;
+        input.disabled = st.finished;
+        input.setAttribute(`onkeydown`, `handleEx4Key(event, '${item.id}')`);
+
+        fieldGroup.appendChild(label);
+        fieldGroup.appendChild(input);
+
+        const checkBtn = document.createElement(`button`);
+        checkBtn.type = `button`;
+        checkBtn.className = `btn-primary`;
+        checkBtn.textContent = `Перевірити`;
+        checkBtn.disabled = st.finished;
+        checkBtn.setAttribute(`onclick`, `checkEx4('${item.id}')`);
+
+        formRow.appendChild(fieldGroup);
+        formRow.appendChild(checkBtn);
+        card.appendChild(formRow);
+
+        const fb = document.createElement(`div`);
+        fb.className = `feedback-box`;
+        fb.id = `fb-${item.id}`;
+        if (st.finished && st.points > 0) {
+          fb.classList.add(`is-visible`, `fb-ok`);
+          fb.textContent = st.points === 10
+            ? `Чудово! Правильно з першої спроби (+10 б.).`
+            : `Правильно з другої спроби (+5 б.).`;
+        } else if (st.finished && st.points === 0) {
+          fb.classList.add(`is-visible`, `fb-err`);
+          fb.textContent = `Спроби вичерпано (0 б.). Прийнятні варіанти: ` + item.accepted.join(` / `) + `.`;
+        } else if (st.attempts === 1) {
+          fb.classList.add(`is-visible`, `fb-warn`);
+          fb.textContent = `Не зовсім. Спробуй ще раз — за другу спробу 5 балів.`;
+        }
+        card.appendChild(fb);
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderSpeaking() {
+      const cardsWrap = document.getElementById(`speaking-cards-container`);
+      if (cardsWrap) {
+        cardsWrap.innerHTML = ``;
+        SPEAKING_CARDS.forEach((cardData, idx) => {
+          const isChecked = Boolean(appState.speakingChecked[cardData.id]);
+          const card = document.createElement(`article`);
+          card.className = `speak-card` + (isChecked ? ` is-checked` : ``);
+
+          const topPart = document.createElement(`div`);
+          topPart.className = `speak-detail`;
+
+          const head = document.createElement(`div`);
+          head.className = `q-header`;
+          const numBadge = document.createElement(`span`);
+          numBadge.className = `q-num`;
+          numBadge.textContent = `Картка ` + (idx + 1);
+          const ptsBadge = document.createElement(`span`);
+          ptsBadge.className = `q-pts-tag` + (isChecked ? ` is-full` : ``);
+          ptsBadge.textContent = isChecked ? `+10 б.` : `10 б.`;
+          head.appendChild(numBadge);
+          head.appendChild(ptsBadge);
+
+          const title = document.createElement(`h3`);
+          title.className = `speak-card-title`;
+          title.textContent = cardData.title;
+
+          const pSit = document.createElement(`p`);
+          pSit.innerHTML = `<span class="speak-label">Ситуація:</span> ` + cardData.situation;
+
+          const pA = document.createElement(`p`);
+          pA.innerHTML = `<span class="speak-label">Учень A:</span> ` + cardData.studentA;
+
+          const pB = document.createElement(`p`);
+          pB.innerHTML = `<span class="speak-label role-b">Учень B:</span> ` + cardData.studentB;
+
+          const useWrap = document.createElement(`div`);
+          const useLabel = document.createElement(`span`);
+          useLabel.className = `speak-label`;
+          useLabel.textContent = `Використай:`;
+          useWrap.appendChild(useLabel);
+
+          const chips = document.createElement(`div`);
+          chips.className = `target-chips`;
+          cardData.use.forEach(phrase => {
+            const chip = document.createElement(`span`);
+            chip.className = `target-chip`;
+            chip.textContent = phrase;
+            chips.appendChild(chip);
+          });
+          useWrap.appendChild(chips);
+
+          const doneBox = document.createElement(`div`);
+          doneBox.className = `done-check-box`;
+          doneBox.textContent = `Готово, коли: ` + cardData.doneWhen;
+
+          topPart.appendChild(head);
+          topPart.appendChild(title);
+          topPart.appendChild(pSit);
+          topPart.appendChild(pA);
+          topPart.appendChild(pB);
+          topPart.appendChild(useWrap);
+          topPart.appendChild(doneBox);
+
+          const toggleBtn = document.createElement(`button`);
+          toggleBtn.type = `button`;
+          toggleBtn.className = `speak-toggle-btn`;
+          toggleBtn.setAttribute(`aria-pressed`, isChecked ? `true` : `false`);
+          toggleBtn.setAttribute(`onclick`, `toggleSpeakingCard('${cardData.id}')`);
+          toggleBtn.textContent = isChecked ? `✔ Виконано (+10 б.)` : `Ми це зробили (+10 б.)`;
+
+          card.appendChild(topPart);
+          card.appendChild(toggleBtn);
+          cardsWrap.appendChild(card);
+        });
+      }
+
+      const macroWrap = document.getElementById(`macro-container`);
+      if (macroWrap) {
+        macroWrap.innerHTML = ``;
+        MACRO_SCENARIOS.forEach(sc => {
+          const card = document.createElement(`article`);
+          card.className = `practice-card`;
+
+          const title = document.createElement(`h3`);
+          title.textContent = sc.title;
+          card.appendChild(title);
+
+          const ctx = document.createElement(`p`);
+          ctx.style.margin = `0`;
+          ctx.innerHTML = `<strong>Контекст:</strong> ` + sc.context;
+          card.appendChild(ctx);
+
+          const rolesGrid = document.createElement(`div`);
+          rolesGrid.className = `two-col-roles`;
+
+          [
+            { data: sc.roleA, cls: `` },
+            { data: sc.roleB, cls: `team-b` }
+          ].forEach(entry => {
+            const box = document.createElement(`div`);
+            box.className = `role-box` + (entry.cls ? ` ` + entry.cls : ``);
+            const h4 = document.createElement(`h4`);
+            h4.textContent = entry.data.title;
+            const goalP = document.createElement(`p`);
+            goalP.style.margin = `0`;
+            goalP.innerHTML = `<strong>Мета:</strong> ` + entry.data.goal;
+            const chips = document.createElement(`div`);
+            chips.className = `target-chips`;
+            entry.data.vocab.forEach(v => {
+              const c = document.createElement(`span`);
+              c.className = `target-chip`;
+              c.textContent = v;
+              chips.appendChild(c);
+            });
+            box.appendChild(h4);
+            box.appendChild(goalP);
+            box.appendChild(chips);
+            rolesGrid.appendChild(box);
+          });
+          card.appendChild(rolesGrid);
+
+          const flowTitle = document.createElement(`strong`);
+          flowTitle.textContent = `Чеклист перебігу розмови:`;
+          card.appendChild(flowTitle);
+
+          const ol = document.createElement(`ol`);
+          ol.className = `flow-list`;
+          sc.flow.forEach(step => {
+            const li = document.createElement(`li`);
+            li.textContent = step;
+            ol.appendChild(li);
+          });
+          card.appendChild(ol);
+
+          macroWrap.appendChild(card);
+        });
+      }
+
+      const discWrap = document.getElementById(`discussion-container`);
+      if (discWrap) {
+        discWrap.innerHTML = ``;
+        DISCUSSION_TOPICS.forEach(topic => {
+          const card = document.createElement(`article`);
+          card.className = `practice-card`;
+
+          const title = document.createElement(`h3`);
+          title.textContent = topic.title;
+          card.appendChild(title);
+
+          const qBox = document.createElement(`div`);
+          qBox.className = `debate-question`;
+          qBox.textContent = topic.question;
+          card.appendChild(qBox);
+
+          const chunksWrap = document.createElement(`div`);
+          const cLbl = document.createElement(`strong`);
+          cLbl.textContent = `Опорні фрази (Anchor Chunks):`;
+          chunksWrap.appendChild(cLbl);
+          const chips = document.createElement(`div`);
+          chips.className = `target-chips`;
+          topic.chunks.forEach(ch => {
+            const sp = document.createElement(`span`);
+            sp.className = `target-chip`;
+            sp.textContent = ch;
+            chips.appendChild(sp);
+          });
+          chunksWrap.appendChild(chips);
+          card.appendChild(chunksWrap);
+
+          const teamsGrid = document.createElement(`div`);
+          teamsGrid.className = `two-col-roles`;
+
+          const boxA = document.createElement(`div`);
+          boxA.className = `role-box`;
+          const hA = document.createElement(`h4`);
+          hA.textContent = `Аргументи Команди A`;
+          const ulA = document.createElement(`ul`);
+          ulA.className = `flow-list`;
+          topic.teamA.forEach(arg => {
+            const li = document.createElement(`li`);
+            li.textContent = arg;
+            ulA.appendChild(li);
+          });
+          boxA.appendChild(hA);
+          boxA.appendChild(ulA);
+
+          const boxB = document.createElement(`div`);
+          boxB.className = `role-box team-b`;
+          const hB = document.createElement(`h4`);
+          hB.textContent = `Аргументи Команди B`;
+          const ulB = document.createElement(`ul`);
+          ulB.className = `flow-list`;
+          topic.teamB.forEach(arg => {
+            const li = document.createElement(`li`);
+            li.textContent = arg;
+            ulB.appendChild(li);
+          });
+          boxB.appendChild(hB);
+          boxB.appendChild(ulB);
+
+          teamsGrid.appendChild(boxA);
+          teamsGrid.appendChild(boxB);
+          card.appendChild(teamsGrid);
+
+          const pLbl = document.createElement(`strong`);
+          pLbl.textContent = `Питання для обговорення:`;
+          card.appendChild(pLbl);
+          const ulP = document.createElement(`ul`);
+          ulP.className = `flow-list`;
+          topic.prompts.forEach(pr => {
+            const li = document.createElement(`li`);
+            li.textContent = pr;
+            ulP.appendChild(li);
+          });
+          card.appendChild(ulP);
+
+          discWrap.appendChild(card);
+        });
+      }
+    }
+
+    /* ================== INTERACTION HANDLERS ================== */
+
+    function getItemById(items, id) {
+      return items.find(it => it.id === id) || null;
+    }
+
+    function handleMcChoice(itemId, origIdx, containerId, sectionKind) {
+      let itemsList = EX1_ITEMS;
+      if (containerId === `ex2-container`) itemsList = EX2_ITEMS;
+      else if (containerId === `ex3-container`) itemsList = EX3_ITEMS;
+      else if (containerId === `ex5-container`) itemsList = EX5_ITEMS;
+
+      const item = getItemById(itemsList, itemId);
+      if (!item) return;
+
+      const st = appState.mcState[itemId] || { attempts: 0, wrongIndices: [], finished: false, points: 0 };
+      if (st.finished) return;
+      if (st.wrongIndices.includes(origIdx)) return;
+
+      const chosenOpt = item.options[origIdx];
+      if (!chosenOpt) return;
+
+      if (chosenOpt.correct) {
+        st.points = st.attempts === 0 ? 10 : 5;
+        st.finished = true;
+      } else {
+        st.wrongIndices.push(origIdx);
+        st.attempts += 1;
+        if (st.attempts >= 2) {
+          st.points = 0;
+          st.finished = true;
+        }
+      }
+
+      appState.mcState[itemId] = st;
+      renderMcExercise(containerId, itemsList, sectionKind);
+      updateHudAndProgress();
+      persistState();
+    }
+
+    function normalizeAnswer(str) {
+      return String(str || ``)
+        .replace(/[’‘`]/g, `'`)
+        .trim()
+        .replace(/[.!?]+$/g, ``)
+        .replace(/\s+/g, ` `)
+        .toLowerCase();
+    }
+
+    function handleEx4Key(event, itemId) {
+      if (event && event.key === `Enter`) {
+        event.preventDefault();
+        checkEx4(itemId);
+      }
+    }
+
+    function checkEx4(itemId) {
+      const item = getItemById(EX4_ITEMS, itemId);
+      if (!item) return;
+
+      const st = appState.ex4State[itemId] || { attempts: 0, finished: false, points: 0, userValue: `` };
+      if (st.finished) return;
+
+      const input = document.getElementById(`input-${itemId}`);
+      if (!input) return;
+
+      const rawVal = input.value;
+      const norm = normalizeAnswer(rawVal);
+
+      if (!norm) {
+        const fb = document.getElementById(`fb-${itemId}`);
+        if (fb) {
+          fb.className = `feedback-box is-visible fb-warn`;
+          fb.textContent = `Введи слово або коротку фразу перед перевіркою.`;
+        }
+        input.focus();
+        return;
+      }
+
+      st.userValue = rawVal.trim();
+      const isMatch = item.accepted.some(ans => normalizeAnswer(ans) === norm);
+
+      if (isMatch) {
+        st.points = st.attempts === 0 ? 10 : 5;
+        st.finished = true;
+      } else {
+        st.attempts += 1;
+        if (st.attempts >= 2) {
+          st.points = 0;
+          st.finished = true;
+        }
+      }
+
+      appState.ex4State[itemId] = st;
+      renderEx4();
+      updateHudAndProgress();
+      persistState();
+
+      if (!st.finished) {
+        const nextInput = document.getElementById(`input-${itemId}`);
+        if (nextInput) nextInput.focus();
+      }
+    }
+
+    function toggleSpeakingCard(cardId) {
+      appState.speakingChecked[cardId] = !appState.speakingChecked[cardId];
+      renderSpeaking();
+      updateHudAndProgress();
+      persistState();
+    }
+
+    function selectTab(tabKey) {
+      if (!TAB_ORDER.includes(tabKey)) return;
+      appState.activeTab = tabKey;
+
+      TAB_ORDER.forEach(key => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        const panel = document.getElementById(`panel-${key}`);
+        const isTarget = key === tabKey;
+        if (btn) btn.setAttribute(`aria-selected`, isTarget ? `true` : `false`);
+        if (panel) {
+          if (isTarget) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+
+      const nextBtn = document.getElementById(`btn-next-tab`);
+      if (nextBtn) {
+        const idx = TAB_ORDER.indexOf(tabKey);
+        const nextIdx = (idx + 1) % TAB_ORDER.length;
+        const nextKey = TAB_ORDER[nextIdx];
+        if (idx === TAB_ORDER.length - 1) {
+          nextBtn.textContent = `До початку: ` + TAB_LABELS[nextKey] + ` ↺`;
+        } else {
+          nextBtn.textContent = `Далі: ` + TAB_LABELS[nextKey] + ` →`;
+        }
+      }
+
+      persistState();
+    }
+
+    function goNextTab() {
+      const idx = TAB_ORDER.indexOf(appState.activeTab);
+      const nextIdx = (idx + 1) % TAB_ORDER.length;
+      selectTab(TAB_ORDER[nextIdx]);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    let resetTimerId = null;
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`is-armed`);
+        btn.textContent = `Натисни ще раз для скидання`;
+        const statusEl = document.getElementById(`reset-status`);
+        if (statusEl) statusEl.textContent = `Підтверди скидання впродовж 5 секунд`;
+
+        if (resetTimerId) clearTimeout(resetTimerId);
+        resetTimerId = setTimeout(() => {
+          btn.dataset.armed = `false`;
+          btn.classList.remove(`is-armed`);
+          btn.textContent = `Почати спочатку`;
+          if (statusEl) statusEl.textContent = `Прогрес зберігається автоматично`;
+        }, 5000);
+        return;
+      }
+
+      if (resetTimerId) clearTimeout(resetTimerId);
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`is-armed`);
+      btn.textContent = `Почати спочатку`;
+
+      appState = createInitialState();
+      renderAll();
+      selectTab(`grammar`);
+      persistState();
+
+      const statusEl = document.getElementById(`reset-status`);
+      if (statusEl) statusEl.textContent = `Прогрес очищено — розпочато заново`;
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    /* ================== SCORING & PROGRESS ================== */
+
+    function calcMcSection(items) {
+      let points = 0;
+      let done = 0;
+      items.forEach(it => {
+        const st = appState.mcState[it.id];
+        if (st && st.finished) {
+          done += 1;
+          points += st.points || 0;
+        }
+      });
+      return { points: points, done: done, total: items.length };
+    }
+
+    function calcEx4Section() {
+      let points = 0;
+      let done = 0;
+      EX4_ITEMS.forEach(it => {
+        const st = appState.ex4State[it.id];
+        if (st && st.finished) {
+          done += 1;
+          points += st.points || 0;
+        }
+      });
+      return { points: points, done: done, total: EX4_ITEMS.length };
+    }
+
+    function calcSpeakingSection() {
+      let points = 0;
+      let done = 0;
+      SPEAKING_CARDS.forEach(c => {
+        if (appState.speakingChecked[c.id]) {
+          done += 1;
+          points += 10;
+        }
+      });
+      return { points: points, done: done, total: SPEAKING_CARDS.length };
+    }
+
+    function getRankLabel(totalPoints) {
+      const pct = (totalPoints / 600) * 100;
+      if (pct >= 90) return `🏆 Майстер теми`;
+      if (pct >= 75) return `🥇 Чудово!`;
+      if (pct >= 50) return `⚡ На зв'язку+`;
+      if (pct >= 20) return `📱 Впевнений старт`;
+      return `🌱 Початок є`;
+    }
+
+    function updateHudAndProgress() {
+      const ex1 = calcMcSection(EX1_ITEMS);
+      const ex2 = calcMcSection(EX2_ITEMS);
+      const ex3 = calcMcSection(EX3_ITEMS);
+      const ex4 = calcEx4Section();
+      const ex5 = calcMcSection(EX5_ITEMS);
+      const sp = calcSpeakingSection();
+
+      const grammarPts = ex3.points + ex4.points + ex5.points;
+      const grammarDone = ex3.done === ex3.total && ex4.done === ex4.total && ex5.done === ex5.total;
+
+      const totalPts = grammarPts + ex1.points + ex2.points + sp.points;
+      const totalDone = ex1.done + ex2.done + ex3.done + ex4.done + ex5.done + sp.done;
+      const pct = Math.round((totalPts / 600) * 100);
+
+      const scoreEl = document.getElementById(`hud-score`);
+      if (scoreEl) scoreEl.textContent = `⭐ ` + totalPts + ` / 600`;
+
+      const rankEl = document.getElementById(`hud-rank`);
+      if (rankEl) rankEl.textContent = getRankLabel(totalPts);
+
+      const trackEl = document.getElementById(`hud-progress-track`);
+      if (trackEl) trackEl.setAttribute(`aria-valuenow`, String(totalPts));
+
+      const fillEl = document.getElementById(`hud-progress-fill`);
+      if (fillEl) fillEl.style.width = pct + `%`;
+
+      const heroStatEl = document.getElementById(`hero-completion-stat`);
+      if (heroStatEl) heroStatEl.textContent = `Виконано: ` + totalDone + ` / 60`;
+
+      const chipEx1 = document.getElementById(`score-chip-ex1`);
+      if (chipEx1) chipEx1.textContent = ex1.points + ` / 100 б.`;
+      const chipEx2 = document.getElementById(`score-chip-ex2`);
+      if (chipEx2) chipEx2.textContent = ex2.points + ` / 100 б.`;
+      const chipEx3 = document.getElementById(`score-chip-ex3`);
+      if (chipEx3) chipEx3.textContent = ex3.points + ` / 100 б.`;
+      const chipEx4 = document.getElementById(`score-chip-ex4`);
+      if (chipEx4) chipEx4.textContent = ex4.points + ` / 100 б.`;
+      const chipEx5 = document.getElementById(`score-chip-ex5`);
+      if (chipEx5) chipEx5.textContent = ex5.points + ` / 100 б.`;
+      const chipSp = document.getElementById(`score-chip-speaking`);
+      if (chipSp) chipSp.textContent = sp.points + ` / 100 б.`;
+
+      const tabStatus = [
+        { key: `grammar`, pts: grammarPts, max: 300, done: grammarDone },
+        { key: `vocab`, pts: ex1.points, max: 100, done: ex1.done === ex1.total },
+        { key: `phrases`, pts: ex2.points, max: 100, done: ex2.done === ex2.total },
+        { key: `speaking`, pts: sp.points, max: 100, done: sp.done === sp.total }
+      ];
+
+      tabStatus.forEach(item => {
+        const meta = document.getElementById(`tab-meta-${item.key}`);
+        if (meta) meta.textContent = item.pts + `/` + item.max;
+        const btn = document.getElementById(`tab-btn-${item.key}`);
+        if (btn) {
+          if (item.done) btn.classList.add(`is-done`);
+          else btn.classList.remove(`is-done`);
+        }
+      });
+    }
+
+    function renderAll() {
+      renderMcExercise(`ex3-container`, EX3_ITEMS, `choice`);
+      renderEx4();
+      renderMcExercise(`ex5-container`, EX5_ITEMS, `choice`);
+      renderMcExercise(`ex1-container`, EX1_ITEMS, `vocab`);
+      renderMcExercise(`ex2-container`, EX2_ITEMS, `dialogue`);
+      renderSpeaking();
+      updateHudAndProgress();
+    }
+
+    /* ================== INIT ================== */
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          appState = sanitizeLoadedState(saved);
+        } catch (err) {
+          appState = createInitialState();
+        }
+      }
+
+      renderAll();
+      selectTab(appState.activeTab);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
